@@ -1,0 +1,276 @@
+/* :root 代表整份网页的最顶层元素；这里放全局颜色、背景和字体设置。 */
+:root {
+  /* 设置页面默认文字颜色，让未单独指定颜色的文字保持深色、易读。 */
+  color: #19201f;
+
+  /* 设置页面默认背景色，避免浏览器露出纯白背景。 */
+  background: #f8f7f2;
+
+  /* 设置系统优先的无衬线字体栈，保证不同操作系统上都能有接近的现代观感。 */
+  font-family:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  /* 禁止浏览器自动合成粗体或斜体，避免字体显示出现不可控的变化。 */
+  font-synthesis: none;
+
+  /* 让浏览器更重视文字几何细节，使大标题边缘看起来更干净。 */
+  text-rendering: geometricPrecision;
+
+  /* 优化 WebKit 浏览器里的字体抗锯齿效果，让文字边缘更平滑。 */
+  -webkit-font-smoothing: antialiased;
+
+  /* 优化 Firefox 在 macOS/Linux 环境里的字体渲染，让文字更清晰。 */
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* 星号选择器会选中页面上所有元素；这里统一盒模型，方便计算尺寸。 */
+* {
+  /* border-box 表示宽高包含内边距和边框，布局时更直观。 */
+  box-sizing: border-box;
+}
+
+/* body 是浏览器页面的主体区域；这里清理默认边距并建立最小页面尺寸。 */
+body {
+  /* 设置最小宽度，避免非常窄的窗口把界面压到不可读。 */
+  min-width: 320px;
+
+  /* 设置最小高度为一整个视口，让欢迎页能够撑满屏幕。 */
+  min-height: 100vh;
+
+  /* 清除浏览器默认的 8px 外边距，让背景可以完整铺满窗口。 */
+  margin: 0;
+}
+
+/* button 选择器会影响所有按钮；这里让按钮继承页面字体，避免出现系统默认按钮字体。 */
+button {
+  /* inherit 表示继承父元素字体设置，使按钮文字和页面整体风格一致。 */
+  font: inherit;
+}
+
+/* welcome-screen 是首屏外层容器；它负责整屏居中、背景和溢出控制。 */
+.welcome-screen {
+  /* relative 让伪元素背景网格可以相对于这个容器定位。 */
+  position: relative;
+
+  /* grid 布局让内容居中变得简单稳定。 */
+  display: grid;
+
+  /* 让容器至少占满浏览器可视区域高度。 */
+  min-height: 100vh;
+
+  /* 隐藏背景装饰可能溢出屏幕的部分，避免出现横向滚动条。 */
+  overflow: hidden;
+
+  /* 将内部欢迎面板同时水平和垂直居中。 */
+  place-items: center;
+
+  /* 给小屏幕留出安全边距，避免内容贴到屏幕边缘。 */
+  padding: 32px;
+
+  /* 叠加多层背景，让页面有轻微空间感，但不依赖图片资源。 */
+  background:
+    linear-gradient(135deg, rgba(248, 247, 242, 0.92), rgba(226, 238, 232, 0.78)),
+    radial-gradient(circle at 20% 20%, rgba(250, 204, 21, 0.2), transparent 28%),
+    radial-gradient(circle at 78% 22%, rgba(20, 184, 166, 0.18), transparent 30%),
+    linear-gradient(160deg, #f8f7f2 0%, #dceee8 48%, #f2e6cf 100%);
+}
+
+/* ::before 创建一层不参与 HTML 结构的背景网格，用于增加现代界面的细节感。 */
+.welcome-screen::before {
+  /* absolute 让这层装饰覆盖整个 welcome-screen 容器。 */
+  position: absolute;
+
+  /* inset: 0 等价于 top/right/bottom/left 都为 0，使装饰层铺满容器。 */
+  inset: 0;
+
+  /* 禁止装饰层响应鼠标事件，确保它不会挡住箭头按钮。 */
+  pointer-events: none;
+
+  /* content 是伪元素必须写的属性；空字符串表示只创建视觉层，不显示文字。 */
+  content: "";
+
+  /* 两个线性渐变分别画横线和竖线，组合成淡淡的网格纹理。 */
+  background-image:
+    linear-gradient(rgba(25, 32, 31, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(25, 32, 31, 0.055) 1px, transparent 1px);
+
+  /* 控制网格每个格子的大小，数值越大网格越疏。 */
+  background-size: 56px 56px;
+
+  /* 用遮罩让网格在顶部和底部渐隐，避免装饰感过重。 */
+  mask-image: linear-gradient(to bottom, transparent, black 18%, black 82%, transparent);
+}
+
+/* welcome-panel 是欢迎内容的内层容器；它负责排版标题、小标题和按钮。 */
+.welcome-panel {
+  /* relative 让内容层位于背景伪元素之上，并为后续可能的内部装饰留定位基础。 */
+  position: relative;
+
+  /* grid 布局用于让三块内容纵向排列。 */
+  display: grid;
+
+  /* 限制最大宽度为 920px，同时在小屏幕上自动缩到 100%。 */
+  width: min(920px, 100%);
+
+  /* 让小标题、主标题和按钮都水平居中。 */
+  justify-items: center;
+
+  /* 设置内容之间的垂直间距。 */
+  gap: 28px;
+
+  /* 让文字内容居中对齐，符合欢迎页的视觉重心。 */
+  text-align: center;
+}
+
+/* welcome-kicker 是主标题上方的小标签，用来提示产品类型。 */
+.welcome-kicker {
+  /* 清除段落默认外边距，避免它破坏 grid 的间距控制。 */
+  margin: 0;
+
+  /* 使用绿色文字，与背景里的青绿色呼应。 */
+  color: #35645b;
+
+  /* 小标题字号保持克制，避免和主标题竞争。 */
+  font-size: 0.78rem;
+
+  /* 加粗让小字号仍然清晰可读。 */
+  font-weight: 700;
+
+  /* 增加字母间距，让英文小标签更像界面标识。 */
+  letter-spacing: 0.16em;
+
+  /* 转为大写，形成稳定、现代的产品界面风格。 */
+  text-transform: uppercase;
+}
+
+/* h1 是欢迎页主标题；这里直接选择 h1，因为当前页面只有一个主标题。 */
+h1 {
+  /* 限制每行大约 12 个字符，让标题自然换行并形成竖向视觉节奏。 */
+  max-width: 12ch;
+
+  /* 清除浏览器给标题自带的默认外边距。 */
+  margin: 0;
+
+  /* 使用接近黑色的文字，保证标题在浅色背景上有足够对比度。 */
+  color: #121716;
+
+  /* 使用 clamp 让标题在小屏和大屏之间自动缩放，但保留最小和最大限制。 */
+  font-size: clamp(3rem, 11vw, 8rem);
+
+  /* 使用高字重建立欢迎页的第一视觉层级。 */
+  font-weight: 800;
+
+  /* 压紧行高，让大标题换行后仍然像一个整体。 */
+  line-height: 0.94;
+
+  /* 明确设置字距为 0，避免大字号文字出现过度压缩或拉伸。 */
+  letter-spacing: 0;
+}
+
+/* start-button 是欢迎页底部的箭头按钮，之后会连接初始设定流程。 */
+.start-button {
+  /* inline-grid 让按钮像行内元素一样参与布局，同时能轻松居中内部箭头。 */
+  display: inline-grid;
+
+  /* 固定按钮宽度，避免 hover 或内容变化导致布局抖动。 */
+  width: 72px;
+
+  /* 固定按钮高度，让按钮形成稳定的圆形。 */
+  height: 72px;
+
+  /* 将箭头水平和垂直居中。 */
+  place-items: center;
+
+  /* 添加浅色边框，让按钮边缘在复杂背景上更清晰。 */
+  border: 1px solid rgba(18, 23, 22, 0.18);
+
+  /* 设置超大圆角，把正方形按钮变成圆形按钮。 */
+  border-radius: 999px;
+
+  /* 设置箭头颜色为浅色，确保它在深色按钮上清晰可见。 */
+  color: #f8f7f2;
+
+  /* 鼠标悬停时显示手型，告诉用户这是可以点击的控件。 */
+  cursor: pointer;
+
+  /* 设置按钮主背景色，与主标题颜色保持呼应。 */
+  background: #121716;
+
+  /* 添加阴影，让按钮从背景中浮起来，强化可点击感。 */
+  box-shadow: 0 18px 48px rgba(18, 23, 22, 0.24);
+
+  /* 给 hover 时的移动、阴影和背景变化加过渡，让交互更顺滑。 */
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease,
+    background 180ms ease;
+}
+
+/* :hover 表示鼠标悬停在按钮上时的状态，用于提供即时交互反馈。 */
+.start-button:hover {
+  /* 让按钮轻微上移，模拟被用户“唤起”的感觉。 */
+  transform: translateY(-4px);
+
+  /* 悬停时切换为绿色背景，呼应页面的小标题颜色。 */
+  background: #1f4f48;
+
+  /* 悬停时增强阴影，让按钮的浮起效果更明显。 */
+  box-shadow: 0 24px 58px rgba(31, 79, 72, 0.28);
+}
+
+/* :focus-visible 表示键盘用户聚焦按钮时的状态；这是可访问性的重要反馈。 */
+.start-button:focus-visible {
+  /* 使用黄色外轮廓，让键盘焦点在浅色背景和深色按钮上都清楚可见。 */
+  outline: 3px solid #f4b63f;
+
+  /* 让焦点轮廓和按钮之间留一点距离，避免视觉上挤在一起。 */
+  outline-offset: 6px;
+}
+
+/* arrow-symbol 单独控制箭头字符，避免按钮本身承担文字排版细节。 */
+.arrow-symbol {
+  /* block 让 transform 和尺寸计算更稳定。 */
+  display: block;
+
+  /* 放大箭头，让它成为明确的点击指示。 */
+  font-size: 2rem;
+
+  /* 设置行高为 1，减少字符默认行高带来的垂直偏移。 */
+  line-height: 1;
+
+  /* 轻微上移箭头，修正箭头字符视觉中心偏低的问题。 */
+  transform: translateY(-2px);
+}
+
+/* 当屏幕宽度不超过 640px 时，应用下面的移动端样式。 */
+@media (max-width: 640px) {
+  /* 移动端减少外边距，让内容有更多显示空间。 */
+  .welcome-screen {
+    /* 将桌面端 32px 内边距缩小到 24px，适配手机屏幕。 */
+    padding: 24px;
+  }
+
+  /* 移动端略微缩小内容间距，让标题和按钮保持在舒适视野内。 */
+  .welcome-panel {
+    /* 将内容间距从 28px 调整为 24px，减少垂直占用。 */
+    gap: 24px;
+  }
+
+  /* 移动端调整主标题的行宽和字号，避免文字过大导致拥挤。 */
+  h1 {
+    /* 限制更短的行宽，让标题在手机上更自然地换行。 */
+    max-width: 10ch;
+
+    /* 使用更适合手机的 clamp 范围，让标题既醒目又不会溢出。 */
+    font-size: clamp(2.6rem, 18vw, 5rem);
+  }
+
+  /* 移动端缩小箭头按钮，保持整体比例协调。 */
+  .start-button {
+    /* 将按钮宽度从 72px 缩小到 64px，适配手机的视觉比例。 */
+    width: 64px;
+
+    /* 将按钮高度同步缩小到 64px，保持圆形。 */
+    height: 64px;
+  }
+}

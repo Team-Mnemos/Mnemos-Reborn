@@ -1,0 +1,21 @@
+<!doctype html>
+<!-- html 是整个网页的根元素；lang="en" 表示当前页面主要文案是英文。 -->
+<html lang="en">
+  <head>
+    <!-- charset 设置字符编码为 UTF-8，保证英文、中文和符号都能正确显示。 -->
+    <meta charset="UTF-8" />
+
+    <!-- viewport 让网页宽度跟随设备宽度，保证手机和桌面浏览器都能正确缩放。 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- title 会显示在浏览器标签页上，帮助用户识别当前网页。 -->
+    <title>Mnemos-Reborn</title>
+  </head>
+  <body>
+    <!-- root 是 React 应用的挂载点；main.tsx 会把 App 组件渲染到这个 div 里面。 -->
+    <div id="root"></div>
+
+    <!-- 以 ES Module 的方式加载前端入口文件；Vite 会从这里启动 React 应用。 -->
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
